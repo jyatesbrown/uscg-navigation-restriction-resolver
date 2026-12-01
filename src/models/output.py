@@ -34,13 +34,13 @@ class _Model(BaseModel):
 
 
 class QueryInfo(_Model):
-    type: Literal["point", "route", "bbox"] | None = None
-    at_time: str
-    radius_nm: float | None = None
-    corridor_nm: float | None = None
-    route_length_nm: float | None = None
-    point_count: int | None = None
-    categories_requested: list[Category] = Field(default_factory=list)
+    type: Literal["point", "route", "bbox"] | None = Field(None, description="Query geometry type.")
+    at_time: str = Field(description="Time notices were evaluated against (ISO 8601, UTC).")
+    radius_nm: float | None = Field(None, description="Search radius around a point, nautical miles.")
+    corridor_nm: float | None = Field(None, description="Half-width of the route corridor, nautical miles.")
+    route_length_nm: float | None = Field(None, description="Geodesic route length, nautical miles.")
+    point_count: int | None = Field(None, description="Number of route points supplied.")
+    categories_requested: list[Category] = Field(default_factory=list, description="NAVCEN layer families checked.")
 
 
 class EffectiveWindow(_Model):
@@ -60,41 +60,41 @@ class Relationship(_Model):
 
 
 class NoticeSource(_Model):
-    agency: str = "U.S. Coast Guard"
-    system: str = "NAVCEN Maritime Safety Information"
-    source_type: str = "Local Notice to Mariners geospatial record"
-    dataset: str
-    dataset_url: str
-    app_url: str = "https://www.navcen.uscg.gov/msi"
-    record_created: str | None = None
-    record_modified: str | None = None
+    agency: str = Field("U.S. Coast Guard", description="Issuing agency.")
+    system: str = Field("NAVCEN Maritime Safety Information", description="Official system the record came from.")
+    source_type: str = Field("Local Notice to Mariners geospatial record", description="Kind of official record.")
+    dataset: str = Field(description="NAVCEN GeoJSON dataset file name.")
+    dataset_url: str = Field(description="Official URL of the GeoJSON dataset file.")
+    app_url: str = Field("https://www.navcen.uscg.gov/msi", description="NAVCEN MSI application.")
+    record_created: str | None = Field(None, description="NAVCEN record creation time.")
+    record_modified: str | None = Field(None, description="NAVCEN record last-modified time.")
 
 
 class Notice(_Model):
     msi_uid: int | str = Field(description="NAVCEN MSI_UID (LNM_UID for temporary changes).")
-    category: Category
+    category: Category = Field(description="Layer family, e.g. safety_zone, hazard_to_navigation, aton_discrepancy.")
     native_category: str | None = Field(None, description="NAVCEN SUB_CATEGORY (or ATON_GROUP for temporary changes).")
-    native_type: str | None = None
-    title: str
-    waterway_name: str | None = None
-    coast_guard_district: int | None = None
+    native_type: str | None = Field(None, description="NAVCEN notice type verbatim.")
+    title: str = Field(description="Notice title as published by NAVCEN.")
+    waterway_name: str | None = Field(None, description="Waterway named in the notice.")
+    coast_guard_district: int | None = Field(None, description="USCG district number that issued the notice.")
     record_status: str | None = Field(None, description="NAVCEN STATUS field verbatim (e.g. Approved).")
     validity: Validity = Field(description="Computed from the effective window at query.atTime; unknown if no dates.")
-    effective_window: EffectiveWindow
+    effective_window: EffectiveWindow = Field(description="Official start and end dates of the notice (UTC).")
     geometry: dict[str, Any] = Field(description="Official GeoJSON geometry (WGS84).")
-    relationship_to_query: Relationship
+    relationship_to_query: Relationship = Field(description="Intersection, distance and route position.")
     official_text: str | None = Field(None, description="NAVCEN DESCRIPTION verbatim.")
-    source: NoticeSource
+    source: NoticeSource = Field(description="Official NAVCEN dataset and record provenance.")
 
 
 class DatasetStatus(_Model):
-    category: Category | None = None
-    dataset: str
-    url: str
-    status: DatasetState
-    published_at: str | None = None
-    feature_count: int | None = None
-    from_cache: bool = False
+    category: Category | None = Field(None, description="Layer family of the dataset file.")
+    dataset: str = Field(description="NAVCEN dataset file name.")
+    url: str = Field(description="Official URL of the dataset file.")
+    status: DatasetState = Field(description="Outcome of fetching and parsing the file.")
+    published_at: str | None = Field(None, description="Publication time stated in NAVCEN's file index.")
+    feature_count: int | None = Field(None, description="Features in the file.")
+    from_cache: bool = Field(False, description="Served from this Actor's short-lived cache.")
 
 
 class CategoryCoverage(_Model):
@@ -113,8 +113,8 @@ class CategoryCoverage(_Model):
 
 
 class Coverage(_Model):
-    official_sources_checked: list[str] = Field(default_factory=list)
-    categories_requested: list[Category] = Field(default_factory=list)
+    official_sources_checked: list[str] = Field(default_factory=list, description="Official sources queried.")
+    categories_requested: list[Category] = Field(default_factory=list, description="Layer families requested.")
     categories_checked: list[Category] = Field(
         default_factory=list,
         description="Categories with at least one dataset file checked (fully or partially; see categories).",
@@ -139,41 +139,43 @@ class Coverage(_Model):
     categories: dict[Category, CategoryCoverage] = Field(
         default_factory=dict, description="Per requested category: status and dataset files by outcome."
     )
-    complete_for_requested_layers: bool
+    complete_for_requested_layers: bool = Field(description="True only when every requested dataset file was checked.")
     coverage_note: str | None = Field(None, description="Present when coverage is incomplete.")
-    source_failures: list[DatasetStatus] = Field(default_factory=list)
+    source_failures: list[DatasetStatus] = Field(default_factory=list, description="Dataset files that failed.")
     unpublished_datasets: list[DatasetStatus] = Field(
         default_factory=list, description="Dataset files listed in NAVCEN's file index but not published (HTTP 404)."
     )
-    datasets: list[DatasetStatus] = Field(default_factory=list)
-    features_skipped: int = 0
-    not_covered: list[str] = Field(default_factory=lambda: list(NOT_COVERED))
+    datasets: list[DatasetStatus] = Field(default_factory=list, description="Every dataset file and its outcome.")
+    features_skipped: int = Field(0, description="Features skipped for missing or invalid geometry.")
+    not_covered: list[str] = Field(
+        default_factory=lambda: list(NOT_COVERED), description="Official information this Actor does not check."
+    )
 
 
 class Summary(_Model):
-    matched_notice_count: int = 0
-    active_count: int = 0
-    upcoming_count: int = 0
-    unknown_validity_count: int = 0
-    expired_excluded_count: int = 0
-    categories_matched: list[Category] = Field(default_factory=list)
-    by_category: dict[str, int] = Field(default_factory=dict)
+    matched_notice_count: int = Field(0, description="Notices in the search area.")
+    active_count: int = Field(0, description="Matched notices in effect at query.atTime.")
+    upcoming_count: int = Field(0, description="Matched notices starting after query.atTime.")
+    unknown_validity_count: int = Field(0, description="Matched notices with no official dates.")
+    expired_excluded_count: int = Field(0, description="Notices in the area that had ended; not returned.")
+    categories_matched: list[Category] = Field(default_factory=list, description="Layer families with matches.")
+    by_category: dict[str, int] = Field(default_factory=dict, description="Matched notice count per layer family.")
 
 
 class Billing(_Model):
-    billable: bool
-    event_name: str | None = None
-    reason: str
+    billable: bool = Field(description="Whether this run was charged.")
+    event_name: str | None = Field(None, description="Charged event name or null.")
+    reason: str = Field(description="Why the run was or was not charged.")
 
 
 class QueryResult(_Model):
-    schema_version: str = SCHEMA_VERSION
-    status: ResultStatus
-    checked_at: str
-    query: QueryInfo
-    coverage: Coverage
-    summary: Summary
-    notices: list[Notice] = Field(default_factory=list)
-    errors: list[str] = Field(default_factory=list)
-    scope_note: str = SCOPE_NOTE
-    billing: Billing
+    schema_version: str = Field(SCHEMA_VERSION, description="Output schema version.")
+    status: ResultStatus = Field(description="Overall result; partial or source_unavailable when layers failed.")
+    checked_at: str = Field(description="When NAVCEN was queried (ISO 8601, UTC).")
+    query: QueryInfo = Field(description="What was checked.")
+    coverage: Coverage = Field(description="Which NAVCEN dataset files were checked, failed or not published.")
+    summary: Summary = Field(description="Counts of matched notices.")
+    notices: list[Notice] = Field(default_factory=list, description="Matched official notices, nearest first.")
+    errors: list[str] = Field(default_factory=list, description="Input or source error messages.")
+    scope_note: str = Field(SCOPE_NOTE, description="What this check covers; not a safety determination.")
+    billing: Billing = Field(description="Billing decision for this run.")

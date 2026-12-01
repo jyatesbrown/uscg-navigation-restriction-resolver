@@ -4,9 +4,11 @@
         "properties": {
             "schemaVersion": {
                 "default": "1.1",
+                "description": "Output schema version.",
                 "type": "string"
             },
             "status": {
+                "description": "Overall result; partial or source_unavailable when layers failed.",
                 "enum": [
                     "success",
                     "partial",
@@ -16,6 +18,7 @@
                 "type": "string"
             },
             "checkedAt": {
+                "description": "When NAVCEN was queried (ISO 8601, UTC).",
                 "type": "string"
             },
             "query": {
@@ -34,9 +37,11 @@
                                 "type": "null"
                             }
                         ],
-                        "default": null
+                        "default": null,
+                        "description": "Query geometry type."
                     },
                     "atTime": {
+                        "description": "Time notices were evaluated against (ISO 8601, UTC).",
                         "type": "string"
                     },
                     "radiusNm": {
@@ -48,7 +53,8 @@
                                 "type": "null"
                             }
                         ],
-                        "default": null
+                        "default": null,
+                        "description": "Search radius around a point, nautical miles."
                     },
                     "corridorNm": {
                         "anyOf": [
@@ -59,7 +65,8 @@
                                 "type": "null"
                             }
                         ],
-                        "default": null
+                        "default": null,
+                        "description": "Half-width of the route corridor, nautical miles."
                     },
                     "routeLengthNm": {
                         "anyOf": [
@@ -70,7 +77,8 @@
                                 "type": "null"
                             }
                         ],
-                        "default": null
+                        "default": null,
+                        "description": "Geodesic route length, nautical miles."
                     },
                     "pointCount": {
                         "anyOf": [
@@ -81,9 +89,11 @@
                                 "type": "null"
                             }
                         ],
-                        "default": null
+                        "default": null,
+                        "description": "Number of route points supplied."
                     },
                     "categoriesRequested": {
+                        "description": "NAVCEN layer families checked.",
                         "items": {
                             "enum": [
                                 "safety_zone",
@@ -104,17 +114,20 @@
                 "required": [
                     "atTime"
                 ],
-                "type": "object"
+                "type": "object",
+                "description": "What was checked."
             },
             "coverage": {
                 "properties": {
                     "officialSourcesChecked": {
+                        "description": "Official sources queried.",
                         "items": {
                             "type": "string"
                         },
                         "type": "array"
                     },
                     "categoriesRequested": {
+                        "description": "Layer families requested.",
                         "items": {
                             "enum": [
                                 "safety_zone",
@@ -277,6 +290,7 @@
                         "type": "object"
                     },
                     "completeForRequestedLayers": {
+                        "description": "True only when every requested dataset file was checked.",
                         "type": "boolean"
                     },
                     "coverageNote": {
@@ -292,6 +306,7 @@
                         "description": "Present when coverage is incomplete."
                     },
                     "sourceFailures": {
+                        "description": "Dataset files that failed.",
                         "items": {
                             "properties": {
                                 "category": {
@@ -314,15 +329,19 @@
                                             "type": "null"
                                         }
                                     ],
-                                    "default": null
+                                    "default": null,
+                                    "description": "Layer family of the dataset file."
                                 },
                                 "dataset": {
+                                    "description": "NAVCEN dataset file name.",
                                     "type": "string"
                                 },
                                 "url": {
+                                    "description": "Official URL of the dataset file.",
                                     "type": "string"
                                 },
                                 "status": {
+                                    "description": "Outcome of fetching and parsing the file.",
                                     "enum": [
                                         "success",
                                         "unavailable",
@@ -342,7 +361,8 @@
                                             "type": "null"
                                         }
                                     ],
-                                    "default": null
+                                    "default": null,
+                                    "description": "Publication time stated in NAVCEN's file index."
                                 },
                                 "featureCount": {
                                     "anyOf": [
@@ -353,10 +373,12 @@
                                             "type": "null"
                                         }
                                     ],
-                                    "default": null
+                                    "default": null,
+                                    "description": "Features in the file."
                                 },
                                 "fromCache": {
                                     "default": false,
+                                    "description": "Served from this Actor's short-lived cache.",
                                     "type": "boolean"
                                 }
                             },
@@ -393,15 +415,19 @@
                                             "type": "null"
                                         }
                                     ],
-                                    "default": null
+                                    "default": null,
+                                    "description": "Layer family of the dataset file."
                                 },
                                 "dataset": {
+                                    "description": "NAVCEN dataset file name.",
                                     "type": "string"
                                 },
                                 "url": {
+                                    "description": "Official URL of the dataset file.",
                                     "type": "string"
                                 },
                                 "status": {
+                                    "description": "Outcome of fetching and parsing the file.",
                                     "enum": [
                                         "success",
                                         "unavailable",
@@ -421,7 +447,8 @@
                                             "type": "null"
                                         }
                                     ],
-                                    "default": null
+                                    "default": null,
+                                    "description": "Publication time stated in NAVCEN's file index."
                                 },
                                 "featureCount": {
                                     "anyOf": [
@@ -432,10 +459,12 @@
                                             "type": "null"
                                         }
                                     ],
-                                    "default": null
+                                    "default": null,
+                                    "description": "Features in the file."
                                 },
                                 "fromCache": {
                                     "default": false,
+                                    "description": "Served from this Actor's short-lived cache.",
                                     "type": "boolean"
                                 }
                             },
@@ -449,6 +478,7 @@
                         "type": "array"
                     },
                     "datasets": {
+                        "description": "Every dataset file and its outcome.",
                         "items": {
                             "properties": {
                                 "category": {
@@ -471,15 +501,19 @@
                                             "type": "null"
                                         }
                                     ],
-                                    "default": null
+                                    "default": null,
+                                    "description": "Layer family of the dataset file."
                                 },
                                 "dataset": {
+                                    "description": "NAVCEN dataset file name.",
                                     "type": "string"
                                 },
                                 "url": {
+                                    "description": "Official URL of the dataset file.",
                                     "type": "string"
                                 },
                                 "status": {
+                                    "description": "Outcome of fetching and parsing the file.",
                                     "enum": [
                                         "success",
                                         "unavailable",
@@ -499,7 +533,8 @@
                                             "type": "null"
                                         }
                                     ],
-                                    "default": null
+                                    "default": null,
+                                    "description": "Publication time stated in NAVCEN's file index."
                                 },
                                 "featureCount": {
                                     "anyOf": [
@@ -510,10 +545,12 @@
                                             "type": "null"
                                         }
                                     ],
-                                    "default": null
+                                    "default": null,
+                                    "description": "Features in the file."
                                 },
                                 "fromCache": {
                                     "default": false,
+                                    "description": "Served from this Actor's short-lived cache.",
                                     "type": "boolean"
                                 }
                             },
@@ -528,9 +565,11 @@
                     },
                     "featuresSkipped": {
                         "default": 0,
+                        "description": "Features skipped for missing or invalid geometry.",
                         "type": "integer"
                     },
                     "notCovered": {
+                        "description": "Official information this Actor does not check.",
                         "items": {
                             "type": "string"
                         },
@@ -540,31 +579,38 @@
                 "required": [
                     "completeForRequestedLayers"
                 ],
-                "type": "object"
+                "type": "object",
+                "description": "Which NAVCEN dataset files were checked, failed or not published."
             },
             "summary": {
                 "properties": {
                     "matchedNoticeCount": {
                         "default": 0,
+                        "description": "Notices in the search area.",
                         "type": "integer"
                     },
                     "activeCount": {
                         "default": 0,
+                        "description": "Matched notices in effect at query.atTime.",
                         "type": "integer"
                     },
                     "upcomingCount": {
                         "default": 0,
+                        "description": "Matched notices starting after query.atTime.",
                         "type": "integer"
                     },
                     "unknownValidityCount": {
                         "default": 0,
+                        "description": "Matched notices with no official dates.",
                         "type": "integer"
                     },
                     "expiredExcludedCount": {
                         "default": 0,
+                        "description": "Notices in the area that had ended; not returned.",
                         "type": "integer"
                     },
                     "categoriesMatched": {
+                        "description": "Layer families with matches.",
                         "items": {
                             "enum": [
                                 "safety_zone",
@@ -585,12 +631,15 @@
                         "additionalProperties": {
                             "type": "integer"
                         },
+                        "description": "Matched notice count per layer family.",
                         "type": "object"
                     }
                 },
-                "type": "object"
+                "type": "object",
+                "description": "Counts of matched notices."
             },
             "notices": {
+                "description": "Matched official notices, nearest first.",
                 "items": {
                     "properties": {
                         "msiUid": {
@@ -605,6 +654,7 @@
                             "description": "NAVCEN MSI_UID (LNM_UID for temporary changes)."
                         },
                         "category": {
+                            "description": "Layer family, e.g. safety_zone, hazard_to_navigation, aton_discrepancy.",
                             "enum": [
                                 "safety_zone",
                                 "hazard_to_navigation",
@@ -639,7 +689,12 @@
                                     "type": "null"
                                 }
                             ],
-                            "default": null
+                            "default": null,
+                            "description": "NAVCEN notice type verbatim."
+                        },
+                        "title": {
+                            "description": "Notice title as published by NAVCEN.",
+                            "type": "string"
                         },
                         "waterwayName": {
                             "anyOf": [
@@ -650,7 +705,8 @@
                                     "type": "null"
                                 }
                             ],
-                            "default": null
+                            "default": null,
+                            "description": "Waterway named in the notice."
                         },
                         "coastGuardDistrict": {
                             "anyOf": [
@@ -661,7 +717,8 @@
                                     "type": "null"
                                 }
                             ],
-                            "default": null
+                            "default": null,
+                            "description": "USCG district number that issued the notice."
                         },
                         "recordStatus": {
                             "anyOf": [
@@ -712,7 +769,8 @@
                                     "description": "END_DATE from NAVCEN (UTC). Null = not stated (open-ended or unknown)."
                                 }
                             },
-                            "type": "object"
+                            "type": "object",
+                            "description": "Official start and end dates of the notice (UTC)."
                         },
                         "geometry": {
                             "additionalProperties": true,
@@ -751,7 +809,8 @@
                                 "withinSearchArea",
                                 "minimumDistanceNm"
                             ],
-                            "type": "object"
+                            "type": "object",
+                            "description": "Intersection, distance and route position."
                         },
                         "officialText": {
                             "anyOf": [
@@ -769,24 +828,30 @@
                             "properties": {
                                 "agency": {
                                     "default": "U.S. Coast Guard",
+                                    "description": "Issuing agency.",
                                     "type": "string"
                                 },
                                 "system": {
                                     "default": "NAVCEN Maritime Safety Information",
+                                    "description": "Official system the record came from.",
                                     "type": "string"
                                 },
                                 "sourceType": {
                                     "default": "Local Notice to Mariners geospatial record",
+                                    "description": "Kind of official record.",
                                     "type": "string"
                                 },
                                 "dataset": {
+                                    "description": "NAVCEN GeoJSON dataset file name.",
                                     "type": "string"
                                 },
                                 "datasetUrl": {
+                                    "description": "Official URL of the GeoJSON dataset file.",
                                     "type": "string"
                                 },
                                 "appUrl": {
                                     "default": "https://www.navcen.uscg.gov/msi",
+                                    "description": "NAVCEN MSI application.",
                                     "type": "string"
                                 },
                                 "recordCreated": {
@@ -798,7 +863,8 @@
                                             "type": "null"
                                         }
                                     ],
-                                    "default": null
+                                    "default": null,
+                                    "description": "NAVCEN record creation time."
                                 },
                                 "recordModified": {
                                     "anyOf": [
@@ -809,14 +875,16 @@
                                             "type": "null"
                                         }
                                     ],
-                                    "default": null
+                                    "default": null,
+                                    "description": "NAVCEN record last-modified time."
                                 }
                             },
                             "required": [
                                 "dataset",
                                 "datasetUrl"
                             ],
-                            "type": "object"
+                            "type": "object",
+                            "description": "Official NAVCEN dataset and record provenance."
                         }
                     },
                     "required": [
@@ -834,6 +902,7 @@
                 "type": "array"
             },
             "errors": {
+                "description": "Input or source error messages.",
                 "items": {
                     "type": "string"
                 },
@@ -841,11 +910,13 @@
             },
             "scopeNote": {
                 "default": "Zero matches means no matching records were found in the official datasets successfully checked. It does not establish that hazards or restrictions are absent. This is official-notice information, not navigational advice: consult official charts, current Local and Broadcast Notices to Mariners, VHF broadcasts and applicable Coast Guard instructions.",
+                "description": "What this check covers; not a safety determination.",
                 "type": "string"
             },
             "billing": {
                 "properties": {
                     "billable": {
+                        "description": "Whether this run was charged.",
                         "type": "boolean"
                     },
                     "eventName": {
@@ -857,9 +928,11 @@
                                 "type": "null"
                             }
                         ],
-                        "default": null
+                        "default": null,
+                        "description": "Charged event name or null."
                     },
                     "reason": {
+                        "description": "Why the run was or was not charged.",
                         "type": "string"
                     }
                 },
@@ -867,7 +940,8 @@
                     "billable",
                     "reason"
                 ],
-                "type": "object"
+                "type": "object",
+                "description": "Billing decision for this run."
             }
         },
         "required": [

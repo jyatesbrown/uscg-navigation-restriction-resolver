@@ -1,10 +1,26 @@
-# USCG Navigation Restriction Resolver
+# USCG Notice to Mariners & Safety Zones by Location or Route
 
-Check a point, a vessel route or a bounding box against **current official U.S. Coast Guard maritime safety
-information**. Returns one structured record listing the intersecting safety zones, hazards to navigation,
-marine construction, marine events, naval activity, space-operation areas, temporary aids-to-navigation
-changes, TESS advisories and geospatial MSIBs, with official text, validity windows, geometry and source
-provenance.
+Give a point, a route or a bounding box and get every current U.S. Coast Guard maritime safety notice that touches it:
+
+- **Data returned:** safety zones and regulated areas, hazards to navigation, marine construction, marine events, naval activity, space operations, temporary aids-to-navigation changes and MSIBs. Each notice includes its official dates, whether it is active or upcoming, its distance from your query, its position along your route, the GeoJSON geometry and the official text verbatim.
+- **Official source:** U.S. Coast Guard Navigation Center (NAVCEN) Maritime Safety Information, from the geospatial records of the Local Notice to Mariners.
+- **Freshness:** each NAVCEN layer is reused for at most 15 minutes, and only while NAVCEN's file index shows the same publication time.
+- **History:** current and upcoming notices only. Expired notices are counted but not returned.
+
+## Example output (records from NAVCEN files)
+
+| Category | Title (abridged) | Waterway | Start | End |
+|---|---|---|---|---|
+| Safety zone / regulated area | New Rochelle Harbor North Approach — LAA/RNA temporary regulation | Middle Channel | 2024-11-27 | 2027-05-27 |
+| Hazard to navigation | Sector Delaware Bay, Little Egg Inlet — hazards to navigation | Little Egg Inlet | 2024-08-01 | 2029-07-05 |
+| Marine construction | James River – Elizabeth River — marine construction | Elizabeth River | 2026-10-09 | 2027-01-04 |
+| Marine event | Marblehead Harbor — regatta | Marblehead Harbor | 2026-10-08 | 2027-04-05 |
+
+## How to use it
+
+1. Give **one** of the following: a **point** (lat/lon, with an optional radius in nm, default 5); a **route** (two or more lat/lon points, with an optional corridor in nm, default 1); or a **bbox**.
+2. Click **Start**. Notices come back nearest first, or in route order.
+3. Check `coverage.completeForRequestedLayers`. If it is `false`, some NAVCEN files could not be checked.
 
 > **Not navigational advice.** This Actor reports official notice records. It never says a route is safe,
 > clear or unrestricted. Zero matches means no matching records were found in the official datasets
@@ -101,3 +117,8 @@ Pay per event: `navigation-area-check` **$0.05** per query, plus a $0.00005 star
 - Freshness depends on NAVCEN's publication. Layers are reused for at most a short period, and only while
   NAVCEN's file index shows the same publication time.
 - Broadcast Notices to Mariners are not included in v1.
+
+## FAQ
+
+- **Is this a safety clearance?** No. It returns official notices only. See "What it does NOT do".
+- **Does it include Broadcast Notices to Mariners?** Not yet. See Limitations.
