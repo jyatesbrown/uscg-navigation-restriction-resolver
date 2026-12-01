@@ -114,7 +114,8 @@
                 "required": [
                     "atTime"
                 ],
-                "type": "object"
+                "type": "object",
+                "description": "What was checked."
             },
             "coverage": {
                 "properties": {
@@ -578,7 +579,8 @@
                 "required": [
                     "completeForRequestedLayers"
                 ],
-                "type": "object"
+                "type": "object",
+                "description": "Which NAVCEN dataset files were checked, failed or not published."
             },
             "summary": {
                 "properties": {
@@ -633,7 +635,8 @@
                         "type": "object"
                     }
                 },
-                "type": "object"
+                "type": "object",
+                "description": "Counts of matched notices."
             },
             "notices": {
                 "description": "Matched official notices, nearest first.",
@@ -688,6 +691,10 @@
                             ],
                             "default": null,
                             "description": "NAVCEN notice type verbatim."
+                        },
+                        "title": {
+                            "description": "Notice title as published by NAVCEN.",
+                            "type": "string"
                         },
                         "waterwayName": {
                             "anyOf": [
@@ -762,7 +769,8 @@
                                     "description": "END_DATE from NAVCEN (UTC). Null = not stated (open-ended or unknown)."
                                 }
                             },
-                            "type": "object"
+                            "type": "object",
+                            "description": "Official start and end dates of the notice (UTC)."
                         },
                         "geometry": {
                             "additionalProperties": true,
@@ -801,7 +809,8 @@
                                 "withinSearchArea",
                                 "minimumDistanceNm"
                             ],
-                            "type": "object"
+                            "type": "object",
+                            "description": "Intersection, distance and route position."
                         },
                         "officialText": {
                             "anyOf": [
@@ -874,7 +883,8 @@
                                 "dataset",
                                 "datasetUrl"
                             ],
-                            "type": "object"
+                            "type": "object",
+                            "description": "Official NAVCEN dataset and record provenance."
                         }
                     },
                     "required": [
@@ -930,7 +940,8 @@
                     "billable",
                     "reason"
                 ],
-                "type": "object"
+                "type": "object",
+                "description": "Billing decision for this run."
             }
         },
         "required": [
